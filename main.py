@@ -12,6 +12,12 @@ ENTRY = (
     "paid for by a stranger who had already forgiven me."
 )
 
+# The bounty gate, checked here so a bad edit fails loudly instead of
+# silently submitting a sentence that cannot be judged: one sentence,
+# 1 to 200 characters (Unicode code points), no trailing newline.
+assert 1 <= len(ENTRY) <= 200, f"entry is {len(ENTRY)} characters, gate is 1-200"
+assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be one sentence"
+
 
 def main() -> None:
     out_dir = "/output"
